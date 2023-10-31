@@ -5,6 +5,7 @@
 //todo: 5. Style are elevatedButtonGeneralStyle, elevatedButtonCircularStyle, elevatedButtonRectangularStyle
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 // TestStyles for AppBar
 TextStyle appBarTitleLarge(context,
@@ -359,21 +360,21 @@ TextStyle bodyTextExtraSmall(context,
 /// Styles for Text Form Fields
 InputDecoration textFormFieldGeneralStyle(
     {labelText,
-      hintText,
-      fillColor,
-      enableBorderColor,
-      focusBorderColor,
-      disableBorderColor,
-      hintTextColor}) {
+    hintText,
+    fillColor,
+    enableBorderColor,
+    focusBorderColor,
+    disableBorderColor,
+    hintTextColor}) {
   return InputDecoration(
       enabledBorder: OutlineInputBorder(
         borderSide:
-        BorderSide(width: 2, color: enableBorderColor ?? Colors.grey),
+            BorderSide(width: 2, color: enableBorderColor ?? Colors.grey),
         borderRadius: const BorderRadius.all(Radius.circular(0)),
       ),
       focusedBorder: OutlineInputBorder(
         borderSide:
-        BorderSide(width: 2, color: focusBorderColor ?? Colors.blue),
+            BorderSide(width: 2, color: focusBorderColor ?? Colors.blue),
         borderRadius: const BorderRadius.all(Radius.circular(0)),
       ),
       disabledBorder: OutlineInputBorder(
@@ -433,21 +434,21 @@ InputDecoration textFormFieldCircularStyle(
 
 InputDecoration textFormFieldRectangularStyle(
     {labelText,
-      hintText,
-      fillColor,
-      enableBorderColor,
-      focusBorderColor,
-      disableBorderColor,
-      hintTextColor}) {
+    hintText,
+    fillColor,
+    enableBorderColor,
+    focusBorderColor,
+    disableBorderColor,
+    hintTextColor}) {
   return InputDecoration(
       enabledBorder: OutlineInputBorder(
         borderSide:
-        BorderSide(width: 2, color: enableBorderColor ?? Colors.grey),
+            BorderSide(width: 2, color: enableBorderColor ?? Colors.grey),
         borderRadius: const BorderRadius.all(Radius.circular(0)),
       ),
       focusedBorder: OutlineInputBorder(
         borderSide:
-        BorderSide(width: 2, color: focusBorderColor ?? Colors.blue),
+            BorderSide(width: 2, color: focusBorderColor ?? Colors.blue),
         borderRadius: const BorderRadius.all(Radius.circular(0)),
       ),
       disabledBorder: OutlineInputBorder(
@@ -467,8 +468,6 @@ InputDecoration textFormFieldRectangularStyle(
           : const TextStyle(color: null),
       contentPadding: const EdgeInsets.fromLTRB(20, 10, 10, 20));
 }
-
-
 
 InputDecoration textFormFieldTopLeftBottomRightCornerStyleOne(
     {labelText, hintText, color}) {
@@ -548,13 +547,48 @@ ButtonStyle elevatedButtonRectangularStyle(
   );
 }
 
-/*ButtonStyle elevatedButtonRectangularStyle({bgColor, fgColor}) {
+ButtonStyle elevatedButtonCommonStyle({bgColor, fgColor}) {
   return ElevatedButton.styleFrom(
-    padding: EdgeInsets.all(20),
-    backgroundColor: bgColor ?? Colors.green,
-    foregroundColor: fgColor ?? Colors.white,
+    elevation: 1,
+    padding: const EdgeInsets.all(0),
+    backgroundColor: bgColor ?? Colors.transparent,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(45)),
   );
-}*/
+}
+Ink buttonChildStyleOne(String buttonText, {textSize,buttonHeight}){
+  return Ink(
+    decoration: BoxDecoration(
+      color: Colors.green,
+      borderRadius: BorderRadius.circular(50),
+
+    ),
+    child: Container(
+      height: buttonHeight ??45,
+      alignment: Alignment.center,
+      child: Text(buttonText,style: TextStyle(
+        fontWeight: FontWeight.bold,
+        fontSize: textSize ?? 15,
+        fontFamily: ""
+      ),),
+    ),
+  );
+}
+
+
+///Dropdown page decoration
+DecoratedBox dropdownButtonStyleOne({child}) {
+  return DecoratedBox(
+    decoration: BoxDecoration(
+      color: colorWhiteOne,
+      border: Border.all(color: colorDeepBlueOne, width: 2),
+      borderRadius: BorderRadius.circular(4),
+    ),
+    child: Padding(
+      padding: EdgeInsets.only(left: 30,right: 30),
+      child: child ,
+    ),
+  );
+}
 
 TextStyle headLine(context) {
   var width = MediaQuery.of(context).size.width;
@@ -563,7 +597,7 @@ TextStyle headLine(context) {
       color: Colors.red,
       fontSize: 35,
     );
-  } else {
+  } else{
     return const TextStyle(
       color: Colors.green,
       fontSize: 65,
@@ -585,3 +619,21 @@ TextStyle headTextStyle({color}) {
     color: color ?? Colors.black,
   );
 }
+
+/// Custom Colors
+const colorRedOne = Color.fromRGBO(231, 28, 36, 1);
+const colorGreenOne = Color.fromRGBO(33, 191, 115, 1);
+const colorWhiteOne = Color.fromRGBO(255, 255, 255, 1);
+const colorDeepBlueOne = Color.fromRGBO(50, 0, 125, 1);
+
+///Screen Background
+SvgPicture screenSvgBackground(BuildContext context){
+  return SvgPicture.asset(
+    "assets/images/Butterfly_img1.svg",
+    alignment: Alignment.center,
+    width: MediaQuery.of(context).size.width,
+    height: MediaQuery.of(context).size.height,
+    fit: BoxFit.cover,
+  );
+}
+

@@ -1,3 +1,5 @@
+import 'package:crud_api_v1/components/custom_style_p1.dart';
+import 'package:crud_api_v1/screens/product_create_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -11,12 +13,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'flutter_crud_app',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
         useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Flutter CRUD App by API'),
+      home: const MyHomePage(title: 'FLUTTER CRUD_v1'),
     );
   }
 }
@@ -47,7 +49,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
 
-        title: Text(widget.title),
+        title: Text(widget.title,style:appBarTitleMedium(context,color: Colors.white)),
       ),
       body: Center(
 
@@ -55,6 +57,14 @@ class _MyHomePageState extends State<MyHomePage> {
 
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
+            ElevatedButton(style: elevatedButtonGeneralStyle(context: context) , onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context){
+                return ProductCreateScreen();
+              }));
+            }, child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text("go to ProductCreatePage",),
+            )),
             const Text(
               'You have pushed the button this many times:',
             ),
@@ -66,7 +76,9 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
+        onPressed: (){
+          return _incrementCounter();
+        },
         tooltip: 'Increment',
         child: const Icon(Icons.add),
       ), // This trailing comma makes auto-formatting nicer for build methods.
