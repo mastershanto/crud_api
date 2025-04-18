@@ -1,5 +1,6 @@
 import 'package:crud_api_v1/components/custom_style_p1.dart';
 import 'package:crud_api_v1/screens/product_create_screen.dart';
+import 'package:crud_api_v1/screens/product_gridview_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -33,53 +34,25 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: AppBar(
-
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-
-        title: Text(widget.title,style:appBarTitleMedium(context,color: Colors.white)),
-      ),
-      body: Center(
-
-        child: Column(
-
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            ElevatedButton(style: elevatedButtonGeneralStyle(context: context) , onPressed: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context){
-                return ProductCreateScreen();
-              }));
-            }, child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text("go to ProductCreatePage",),
-            )),
-            const Text(
-              'You have pushed the button this many times:',
-            ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
+      // appBar: AppBar(
+      //
+      //   backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+      //
+      //   title: Text(widget.title,style:appBarTitleMedium(context,color: Colors.white)),
+      // ),
+      body: const Center(
+        child: ProductGridViewScreen(),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: (){
-          return _incrementCounter();
+          Navigator.push(context, MaterialPageRoute(builder: (context)=>const ProductCreateScreen()));
         },
-        tooltip: 'Increment',
+        tooltip: 'Create new product',
         child: const Icon(Icons.add),
       ), // This trailing comma makes auto-formatting nicer for build methods.
     );

@@ -584,7 +584,7 @@ DecoratedBox dropdownButtonStyleOne({child}) {
       borderRadius: BorderRadius.circular(4),
     ),
     child: Padding(
-      padding: EdgeInsets.only(left: 30,right: 30),
+      padding: const EdgeInsets.only(left: 30,right: 30),
       child: child ,
     ),
   );
@@ -629,11 +629,23 @@ const colorDeepBlueOne = Color.fromRGBO(50, 0, 125, 1);
 ///Screen Background
 SvgPicture screenSvgBackground(BuildContext context){
   return SvgPicture.asset(
-    "assets/images/Butterfly_img1.svg",
+    "assets/images/back_screen.svg",
     alignment: Alignment.center,
     width: MediaQuery.of(context).size.width,
     height: MediaQuery.of(context).size.height,
     fit: BoxFit.cover,
   );
+
 }
+
+SliverGridDelegateWithFixedCrossAxisCount productGridViewStyle(){
+  return const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    mainAxisSpacing: 2,
+    crossAxisSpacing: 2,
+    mainAxisExtent: 250,
+  );
+}
+
+
 
